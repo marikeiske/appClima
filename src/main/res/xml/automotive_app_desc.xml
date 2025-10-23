@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<automotiveApp xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses name="template" minApi="1"/>
+    // Aplicativo definido como de Mapas
+    <uses-feature name="androidx.car.app.category.POI"/>
+</automotiveApp>

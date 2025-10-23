@@ -1,0 +1,54 @@
+plugins {    id 'com.android.application'
+    // Se você estiver usando Kotlin, adicione o plugin correspondente.
+    // id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.example.appclima'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.appclima"
+
+        // --- CORREÇÃO do Orlando 1: Aumentado o minSdk para 29 ---
+        // A biblioteca app-automotive requer, no mínimo, a API 29.
+        minSdk 29
+
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+// --- Correção Orlando 2: Adicionado bloco para resolver classes duplicadas do Kotlin ---
+// Isso força o Gradle a usar uma única versão da biblioteca padrão do Kotlin,
+// evitando o conflito entre 'kotlin-stdlib' e 'kotlin-stdlib-jdk8'.
+configurations.all {
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+}
+
+dependencies {
+    // Dependências padrão
+    implementation "androidx.core:core-ktx:1.13.1"
+    implementation "androidx.appcompat:appcompat:1.7.0"
+
+    // Dependências para Android Automotive OS (corretas)
+    implementation "androidx.car.app:app:1.7.0"
+    implementation "androidx.car.app:app-automotive:1.7.0"
+
+
+}
