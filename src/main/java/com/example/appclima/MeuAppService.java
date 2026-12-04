@@ -1,5 +1,6 @@
 package com.example.appclima;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import androidx.annotation.NonNull;
 import androidx.car.app.CarAppService;
 import androidx.car.app.Screen;
@@ -12,7 +13,10 @@ public class MeuAppService extends CarAppService {
     //Validação dos hosts
     //Erro aqui host validator n eh objeto - remover new
     public HostValidator createHostValidator(){
-        return HostValidator.ALLOW_ALL_HOSTS_VALIDATOR;
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            return HostValidator.ALLOW_ALL_HOSTS_VALIDATOR;
+        }
+        return new HostValidator.Builder(this).build();
     }
 
     //Criação da Sessão
